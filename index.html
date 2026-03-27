@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grading System</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f4f4;
+        text-align: center;
+        margin-top: 100px;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        width: 300px;
+        margin: auto;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+    }
+
+    input {
+        width: 80%;
+        padding: 10px;
+        margin: 10px 0;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: blue;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background: darkblue;
+    }
+
+    #result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Grading System</h2>
+
+    <input type="number" id="marks" placeholder="Enter Marks (0-100)">
+    <br>
+
+    <button onclick="calculateGrade()">Check Grade</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateGrade() {
+    let marks = document.getElementById("marks").value;
+    let grade = "";
+    let message = "";
+
+    if (marks === "" || marks < 0 || marks > 100) {
+        document.getElementById("result").innerHTML = "❌ Enter valid marks!";
+        return;
+    }
+
+    if (marks >= 90) {
+        grade = "A+";
+        message = "Excellent!";
+    } else if (marks >= 80) {
+        grade = "A";
+        message = "Very Good!";
+    } else if (marks >= 70) {
+        grade = "B";
+        message = "Good!";
+    } else if (marks >= 60) {
+        grade = "C";
+        message = "Average!";
+    } else if (marks >= 50) {
+        grade = "D";
+        message = "Needs Improvement!";
+    } else {
+        grade = "F";
+        message = "Fail!";
+    }
+
+    document.getElementById("result").innerHTML =
+        "Grade: " + grade + "<br>" + message;
+}
+</script>
+
+</body>
+</html>
